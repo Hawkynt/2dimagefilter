@@ -7,11 +7,14 @@ name: Smoke
 # Never on main: that branch takes changes through pull requests, which already ran the full gate.
 on:
   push:
-    branches-ignore: [main, master]
+    branches-ignore: [main, master, merge-train]
+  pull_request:
+    branches: [main]
   workflow_dispatch: {}
 
 jobs:
   smoke:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
     uses: Hawkynt/RepositoryTemplate/.github/workflows/dotnet-smoke.yml@v1
     with:
       solution: ImageResizer.slnx

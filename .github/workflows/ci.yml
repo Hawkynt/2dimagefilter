@@ -1,10 +1,6 @@
 name: CI
 
 on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
   workflow_call: {}
   # generate.yml/screenshots.yml dispatches this for the head its GITHUB_TOKEN commit created:
   # that commit cannot trigger a workflow itself, and the synchronize run GitHub emits for it is
